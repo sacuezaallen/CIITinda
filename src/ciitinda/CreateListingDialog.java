@@ -198,7 +198,7 @@ public class CreateListingDialog extends javax.swing.JDialog {
             return;
         }
 
-        int quantity = -1;  // -1 = not tracked
+        int quantity = -1;
         if (!qtyText.isEmpty()) {
             try {
                 quantity = Integer.parseInt(qtyText);

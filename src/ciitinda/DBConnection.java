@@ -16,13 +16,12 @@ public class DBConnection {
     
     private static final String URL = "jdbc:mysql://localhost:3306/ciitinda";
     private static final String USER = "root";
-    private static final String PASSWORD = "";   // XAMPP's default is empty
+    private static final String PASSWORD = "";
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
-    // Quick test: right-click this file and choose Run File
     public static void main(String[] args) {
         try (Connection conn = getConnection()) {
             System.out.println("Connected to MySQL!");

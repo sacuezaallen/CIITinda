@@ -14,10 +14,10 @@ public class Listing {
     private String description;
     private double price;
     private String category;
-    private int quantity; // -1 means "not tracked"
+    private int quantity;
     private boolean available;
     private String building;
-    private String spot; // optional
+    private String spot;
     private String ownerUsername;
 
     public Listing(String title, String description, double price, String category,

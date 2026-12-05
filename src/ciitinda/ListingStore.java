@@ -33,7 +33,7 @@ public class ListingStore {
 
     public static ArrayList<Listing> getAll() {
         ArrayList<Listing> result = new ArrayList<>();
-        String sql = "SELECT * FROM listings ORDER BY id DESC";   // newest first
+        String sql = "SELECT * FROM listings ORDER BY id DESC";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -115,9 +115,7 @@ public class ListingStore {
         return result;
     }
 
-    // ----- helpers used by the methods above -----
 
-    // Fills parameters 1-8, which are the same for INSERT and UPDATE
     private static void setCommonFields(PreparedStatement ps, Listing l) throws SQLException {
         ps.setString(1, l.getTitle());
         ps.setString(2, l.getDescription());
@@ -134,7 +132,6 @@ public class ListingStore {
         }
     }
 
-    // Turns the current database row into a Listing object
     private static Listing readListing(ResultSet rs) throws SQLException {
         Listing l = new Listing(
                 rs.getString("title"),
@@ -147,7 +144,7 @@ public class ListingStore {
                 orEmpty(rs.getString("spot")),
                 rs.getString("owner_username"));
         l.setId(rs.getInt("id"));
-        l.setPhoto(rs.getBytes("photo"));   // null if the listing has no photo
+        l.setPhoto(rs.getBytes("photo"));
         return l;
     }
 

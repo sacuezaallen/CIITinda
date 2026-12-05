@@ -22,9 +22,8 @@ import javax.swing.ImageIcon;
 
 public class ImageHelper {
 
-    private static final int MAX_SIZE = 500;   // longest side stored in the database
+    private static final int MAX_SIZE = 500;
 
-    // Reads a picture file, shrinks it, and returns it as JPEG data (null if it fails)
     public static byte[] toBytes(File file) {
         try {
             BufferedImage original = ImageIO.read(file);
@@ -38,7 +37,7 @@ public class ImageHelper {
 
             BufferedImage resized = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
             Graphics2D g = resized.createGraphics();
-            g.setColor(Color.WHITE);   // fills transparent areas of PNGs with white
+            g.setColor(Color.WHITE);
             g.fillRect(0, 0, w, h);
             g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
                     RenderingHints.VALUE_INTERPOLATION_BILINEAR);
@@ -54,7 +53,6 @@ public class ImageHelper {
         }
     }
 
-    // Turns stored picture data back into an icon that fits inside width x height
     public static ImageIcon toIcon(byte[] data, int width, int height) {
         if (data == null || data.length == 0) {
             return null;

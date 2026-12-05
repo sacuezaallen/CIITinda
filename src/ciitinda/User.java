@@ -34,7 +34,7 @@ public class User {
         return yearAndCourse;
     }
     
-    private byte[] photo;   // profile picture data (null = no picture)
+    private byte[] photo;
 
     public byte[] getPhoto() { return photo; }
     public void setPhoto(byte[] photo) { this.photo = photo; }

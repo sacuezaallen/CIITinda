@@ -391,15 +391,15 @@ public class MainFrame extends javax.swing.JFrame {
         java.io.File file = ImageHelper.chooseImageFile(this);
         
         if (file == null) {
-            return;   // cancelled
+            return;
         }
         byte[] data = ImageHelper.toBytes(file);
         if (data == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Could not read that picture.");
             return;
         }
-        UserStore.updatePhoto(currentUser.getUsername(), data);   // save to the database
-        currentUser.setPhoto(data);                               // keep the logged-in user in sync
+        UserStore.updatePhoto(currentUser.getUsername(), data); 
+        currentUser.setPhoto(data);
         refreshProfilePhoto();
     }//GEN-LAST:event_btnChangePhotoActionPerformed
 
@@ -407,11 +407,6 @@ public class MainFrame extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -431,7 +426,7 @@ public class MainFrame extends javax.swing.JFrame {
 
     private void refreshListings() {
             showCards(scrollHome, ListingStore.getAll());
-            runSearch();   // keep the Search screen up to date too
+            runSearch();
     }
 
     private void runSearch() {
@@ -479,7 +474,7 @@ public class MainFrame extends javax.swing.JFrame {
         lblProfilePhoto.setOpaque(true);
         lblProfilePhoto.setBackground(new java.awt.Color(135, 175, 225));
         lblProfilePhoto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblProfilePhoto.setIcon(icon);                       // null clears it
+        lblProfilePhoto.setIcon(icon);
         lblProfilePhoto.setText(icon == null ? "No photo" : "");
     }
 

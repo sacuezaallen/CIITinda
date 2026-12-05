@@ -18,7 +18,7 @@ public class UserStore {
 
     public static boolean addUser(User user) {
         if (findByUsername(user.getUsername()) != null) {
-            return false;   // username already taken
+            return false;
         }
         String sql = "INSERT INTO users (full_name, username, password, year_course) "
                    + "VALUES (?, ?, ?, ?)";
@@ -48,14 +48,14 @@ public class UserStore {
                             rs.getString("username"),
                             rs.getString("password"),
                             rs.getString("year_course"));
-                    u.setPhoto(rs.getBytes("photo"));   // null if none
+                    u.setPhoto(rs.getBytes("photo"));
                     return u;
                 }
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return null;   // not found (or a database error)
+        return null;
     }
     
         public static void updatePhoto(String username, byte[] photo) {
